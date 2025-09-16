@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minna no Nihongo N5 Vocabulary</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Import a Japanese-inspired font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-texture"></div> <!-- For the background pattern -->
+
+    <div class="app-container">
+        <!-- SCREEN 1: HOME SCREEN -->
+        <div id="home-screen" class="screen">
+            <header class="app-header">
+                <h1>みんなの日本語</h1>
+                <p>Minna no Nihongo N5 Vocabulary Practice</p>
+            </header>
+            <h2>单元を選んでください <span class="english-hint">(Choose a Unit)</span></h2>
+            <div id="unit-list" class="unit-grid">
+                <!-- JavaScript will generate the list of units here -->
+            </div>
+        </div>
+
+        <!-- SCREEN 2: UNIT MENU SCREEN -->
+        <div id="unit-screen" class="screen hidden">
+            <button id="back-button" class="circle-back-btn">←</button>
+            <h2 id="unit-title"><span class="unit-number">Unit 1</span><br><span class="unit-name">Greetings</span></h2>
+            <div class="menu">
+                <button class="menu-btn flashcards-btn" data-game="flashcards">
+                    <span class="btn-icon">📇</span>
+                    <span class="btn-text">Flashcards</span>
+                </button>
+                <button class="menu-btn matching-btn" data-game="matching">
+                    <span class="btn-icon">🔄</span>
+                    <span class="btn-text">Matching Game</span>
+                </button>
+                <button class="menu-btn writing-btn" data-game="writing">
+                    <span class="btn-icon">✍️</span>
+                    <span class="btn-text">Writing Quiz</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: GAME SCREENS -->
+        <div id="game-screen" class="screen hidden">
+            <!-- Content will be loaded by JavaScript -->
+        </div>
+
+        <footer class="app-footer">
+            <br><br>
+            <p>Made by :  <span class="english-hint">ボシット (アサドベクさんのがくせい)</span></p>
+        </footer>
+    </div>
+
+    <!-- Import our JavaScript files -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

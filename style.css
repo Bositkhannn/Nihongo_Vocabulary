@@ -1,0 +1,439 @@
+/* style.css */
+/* --- Variables & Base Styles --- */
+:root {
+    --color-primary: #e95464;    /* Sakura Pink / Uchiwa Red */
+    --color-primary-dark: #b5495b;
+    --color-secondary: #2a5b78;  /* Deep Navy, like indigo */
+    --color-accent: #e9d6ac;     /* Washi Paper / Sand */
+    --color-text: #333;
+    --color-text-light: #777;
+    --color-bg: #f8f4e6;         /* Light Washi Paper */
+    --color-success: #4caf50;    /* Green for correct answers */
+    --color-error: #f44336;      /* Red for incorrect answers */
+    --font-heading: 'Sawarabi Mincho', serif;
+    --font-body: 'Noto Sans JP', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* --- Background Texture (Seigaiha Wave Pattern) --- */
+.background-texture {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(var(--color-primary-dark) 1px, transparent 2px);
+    background-size: 40px 40px;
+    opacity: 0.15;
+    z-index: -1;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    background-color: rgba(255, 255, 255, 0.95); /* Slightly transparent white overlay */
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    position: relative;
+    border: 1px solid var(--color-accent);
+}
+
+/* --- Typography --- */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    color: var(--color-secondary);
+}
+
+.app-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.25rem;
+    color: var(--color-primary-dark);
+}
+.app-header p {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+}
+
+.english-hint {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    font-style: italic;
+    font-weight: normal;
+}
+
+/* --- Screens --- */
+.screen {
+    transition: opacity 0.3s ease;
+}
+.hidden {
+    display: none !important;
+}
+
+/* --- Home Screen - Unit Grid --- */
+.unit-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 3 columns for a more compact grid */
+    gap: 12px;
+    margin-top: 1rem;
+}
+
+.unit-btn {
+    aspect-ratio: 1 / 1; /* Makes the buttons perfect squares */
+    padding: 15px 5px;
+    background: linear-gradient(145deg, #ffffff, var(--color-accent));
+    border: none;
+    border-radius: 12px;
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--color-secondary);
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.unit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    color: var(--color-primary-dark);
+}
+
+/* --- Unit Screen --- */
+.circle-back-btn {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--color-accent);
+    background-color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-secondary);
+    transition: all 0.2s ease;
+}
+.circle-back-btn:hover {
+    background-color: var(--color-accent);
+}
+
+#unit-title {
+    margin-top: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+.unit-number {
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+}
+.unit-name {
+    font-size: 1.6rem;
+    display: block;
+    margin-top: 0.5rem;
+}
+
+/* --- Game Menu Buttons --- */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.menu-btn {
+    padding: 1.2rem 1.5rem;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+    color: white;
+    font-weight: 500;
+}
+
+.flashcards-btn { background: linear-gradient(to right, var(--color-primary), var(--color-primary-dark)); }
+.matching-btn { background: linear-gradient(to right, var(--color-secondary), #3a6b8a); }
+.writing-btn { background: linear-gradient(to right, #8a6d3a, #ab8a4d); }
+
+.menu-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    gap: 20px;
+}
+
+.btn-icon {
+    font-size: 1.4rem;
+}
+.btn-text {
+    flex-grow: 1;
+    text-align: left;
+}
+
+/* --- Footer --- */
+.app-footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-accent);
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+}
+
+/* --- Flashcard Game Styles --- */
+.flashcard {
+  perspective: 1000px;
+  width: 300px;
+  height: 200px;
+  margin: 2rem auto;
+  cursor: pointer;
+}
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+.flashcard-front, .flashcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 16px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 20px;
+}
+.flashcard-front {
+  background: linear-gradient(145deg, #ffffff, var(--color-accent));
+  color: var(--color-secondary);
+  border: 1px solid var(--color-accent);
+}
+.flashcard-back {
+  background: linear-gradient(145deg, var(--color-secondary), #3a6b8a);
+  color: white;
+  transform: rotateY(180deg);
+}
+.flashcard-kana {
+  font-size: 0.9em;
+  margin-top: 0.5rem;
+  color: var(--color-text-light);
+  font-style: italic;
+}
+.flashcard-controls {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+}
+.flashcard-controls button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-accent);
+  background-color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.flashcard-progress {
+  text-align: center;
+  margin-top: 1rem;
+  color: var(--color-text-light);
+}
+
+/* --- Matching Game Styles (Duolingo Style) --- */
+.matching-game {
+    text-align: center;
+}
+
+.matching-instructions {
+    background-color: #f5f5f5;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.matching-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.match-card {
+    aspect-ratio: 3 / 2;
+    background: linear-gradient(145deg, #ffffff, var(--color-accent));
+    border: 2px solid var(--color-accent);
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    padding: 1rem;
+}
+
+.match-card-content {
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.match-kana {
+    display: block;
+    font-size: 0.8em;
+    font-weight: normal;
+    color: var(--color-text-light);
+    margin-top: 0.3rem;
+}
+
+/* Selected State (Tapped) */
+.match-card.selected {
+    transform: scale(0.98);
+    border-color: var(--color-primary);
+}
+
+/* Correct Match State */
+.match-card.correct {
+    background: linear-gradient(145deg, #a5d6a7, #81c784);
+    color: white;
+    border-color: #81c784;
+    cursor: default;
+    animation: fadeOut 1s forwards;
+    animation-delay: 0.5s;
+}
+
+/* Incorrect Match State */
+.match-card.incorrect {
+    background: linear-gradient(145deg, #ffab91, #ff8a65);
+    color: white;
+    border-color: #ff8a65;
+    animation: shake 0.5s;
+}
+
+.matching-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 1.5rem;
+}
+
+.matching-progress {
+    margin-top: 1rem;
+    color: var(--color-text-light);
+}
+
+.session-complete {
+    text-align: center;
+    padding: 2rem;
+    background-color: #e8f5e9;
+    border-radius: 16px;
+    margin-top: 1.5rem;
+}
+
+/* --- Writing Quiz Styles --- */
+.writing-quiz {
+    text-align: center;
+}
+.quiz-question {
+    font-size: 1.4rem;
+    margin-bottom: 2rem;
+    background: linear-gradient(145deg, #ffffff, var(--color-accent));
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--color-accent);
+}
+.quiz-input {
+    padding: 1rem;
+    font-size: 1.2rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-body);
+}
+.quiz-feedback {
+    min-height: 2rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+.correct {
+    color: var(--color-success);
+}
+.incorrect {
+    color: var(--color-error);
+}
+
+/* --- Animations --- */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 600px) {
+    .app-container {
+        padding: 1.5rem;
+    }
+    .unit-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on very small phones */
+    }
+    .app-header h1 {
+        font-size: 2rem;
+    }
+    .flashcard {
+        width: 250px;
+        height: 170px;
+    }
+    .matching-grid {
+        grid-template-columns: 1fr; /* 1 column on small screens */
+    }
+    .match-card {
+        aspect-ratio: 4 / 1;
+    }
+}
